@@ -1,0 +1,314 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S. K. // ACCESS GRANTED</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>$</text></svg>">
+    
+    <style>
+        /* CSS RESET & CORE VARIABLES */
+        :root {
+            /* DARK MODE (Default - Hacker Theme) */
+            --bg-color: #0d1117;
+            --section-bg-color: #161b22;
+            --text-color: #00ff41; /* Neon Green */
+            --accent-color: #00bfff; /* Neon Cyan */
+            --glow-filter: drop-shadow(0 0 5px var(--text-color)) drop_shadow(0 0 10px var(--text-color));
+            --terminal-font: 'Inconsolata', 'Fira Code', 'Courier New', monospace;
+            --shadow-opacity: 0.4;
+        }
+
+        /* LIGHT MODE THEME */
+        body.light-mode {
+            --bg-color: #f0f4f8; /* Light background */
+            --section-bg-color: #ffffff;
+            --text-color: #007bff; /* Dark Blue/Primary color */
+            --accent-color: #ff5722; /* Orange/Secondary color */
+            --glow-filter: none;
+            --shadow-opacity: 0.1;
+            color: #333; /* Dark text for light mode */
+            animation: none; /* Disable flicker in light mode */
+        }
+
+        /* Import Google Font for better terminal aesthetic */
+        @import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            /* SMOOTHNESS: Apply transition to everything for smooth theme change */
+            transition: background-color 0.4s ease-in-out, color 0.4s ease-in-out, box-shadow 0.4s ease-in-out, border-color 0.4s ease-in-out;
+        }
+
+        body {
+            font-family: var(--terminal-font);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px 10px; /* Mobile padding */
+            /* Flicker only in Dark Mode */
+            animation: 0.15s infinite alternate;
+        }
+        
+        body:not(.light-mode) {
+             animation-name: flicker;
+        }
+
+
+        /* Terminal Flicker Effect - Subtle animation to feel "alive" */
+        @keyframes flicker {
+            0% { opacity: 0.99; }
+            100% { opacity: 1; }
+        }
+
+        /* TYPOGRAPHY */
+        h1, h2 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 5px var(--text-color);
+            margin-bottom: 10px;
+        }
+        /* Remove text shadow in light mode */
+        body.light-mode h1, body.light-mode h2 {
+            text-shadow: none;
+            color: var(--text-color);
+        }
+
+        h1 { font-size: 2.5em; margin-bottom: 5px; }
+        h2 {
+            font-size: 1.5em;
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+        
+        /* CONTENT BOXES */
+        .container { max-width: 600px; margin: 0 auto; }
+
+        .section-box {
+            background-color: var(--section-bg-color);
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid var(--text-color);
+            /* SMOOTHNESS: Use RGBA glow based on theme */
+            box-shadow: 0 0 15px rgba(0, 255, 65, var(--shadow-opacity));
+        }
+        
+        body.light-mode .section-box {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, var(--shadow-opacity));
+        }
+        
+        .code-line { display: block; margin-bottom: 8px; }
+        
+        /* SKILLS & TOOLS GRID */
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); /* Better fit for small screens */
+            gap: 10px;
+            list-style: none;
+            padding: 0;
+        }
+
+        .skill-item {
+            background-color: var(--bg-color);
+            padding: 10px;
+            border-left: 3px solid var(--accent-color);
+            font-size: 0.9em;
+            /* SMOOTHNESS: Subtle hover effect */
+            transform: scale(1);
+            transition: transform 0.2s ease-out;
+        }
+        .skill-item:hover {
+            transform: scale(1.03);
+        }
+
+        /* CONTACT BUTTONS */
+        .contact-box { margin-top: 40px; }
+        .contact-grid {
+             display: flex;
+             flex-direction: column; /* Stack buttons vertically on mobile */
+             gap: 15px;
+             margin-top: 15px;
+        }
+
+        .contact-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            text-align: center;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: bold;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            /* Unique Hacker Button Style */
+            background-color: var(--text-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 10px var(--text-color);
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* SMOOTHNESS: Custom bezier curve for transition */
+        }
+
+        .contact-btn:hover {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            border: 1px solid var(--text-color);
+            box-shadow: 0 0 20px var(--text-color);
+            transform: translateY(-2px);
+        }
+
+        .contact-info {
+            font-size: 1em;
+            margin-top: 20px;
+            text-align: center;
+            color: var(--text-color);
+        }
+
+        /* Specific content highlighting */
+        .prompt { color: var(--accent-color); }
+        .variable { color: var(--text-color); text-shadow: 0 0 3px var(--text-color); }
+        body.light-mode .variable { text-shadow: none; }
+
+        /* THEME TOGGLE */
+        .theme-toggle-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        .theme-toggle {
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--text-color);
+            background-color: var(--section-bg-color);
+            color: var(--text-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            box-shadow: 0 0 8px var(--text-color);
+            transition: all 0.3s;
+        }
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 0.8em;
+            opacity: 0.7;
+            color: var(--text-color);
+        }
+
+    </style>
+</head>
+<body>
+    
+    <div class="theme-toggle-container">
+        <button id="theme-toggle" class="theme-toggle" title="Toggle Light/Dark Mode">
+            ☀️
+        </button>
+    </div>
+
+    <div class="container">
+
+        <header class="section-box">
+            <h1 class="code-line prompt">$ Initializing_User_Profile...</h1>
+            <h1 class="code-line">Sameer Khan</h1>
+            <p class="code-line">
+                <span class="prompt">>></span> STATUS: <span class="variable">ONLINE</span>
+            </p>
+            <p class="code-line">
+                <span class="prompt">>></span> OBJECTIVE: <span class="variable">Learn, Build, Secure.</span>
+            </p>
+        </header>
+
+        <main>
+            <section class="section-box">
+                <h2>// CORE_INTERESTS</h2>
+                <p>
+                    I love exploring and building. My focus is primarily on systems, security, and digital creation:
+                </p>
+                
+                <div class="skill-grid">
+                    <span class="skill-item">0x01: KALI LINUX</span>
+                    <span class="skill-item">0x02: WEBSITES / FRONT-END</span>
+                    <span class="skill-item">0x03: NETWORK SECURITY</span>
+                    <span class="skill-item">0x04: TECHNOLOGY / SYSTEMS</span>
+                </div>
+            </section>
+
+            <section class="section-box">
+                <h2>// DEPLOYED_TOOLS</h2>
+                <p class="code-line prompt">
+                    $ <span class="variable">list_active_env;</span>
+                </p>
+                <div class="skill-grid">
+                    <span class="skill-item">System: Kali Linux (Security & Testing)</span>
+                    <span class="skill-item">System: Windows (Daily Use & Dev)</span>
+                    <span class="skill-item">System: Android (Mobile & Experiments)</span>
+                    <span class="skill-item">Stack: HTML & CSS (Web Design Basics)</span>
+                </div>
+            </section>
+        </main>
+
+        <section class="contact-box">
+            <h2>// ESTABLISH_CONNECTION</h2>
+            <div class="contact-grid">
+                <a href="https://wa.me/917321086174" class="contact-btn">
+                    <span class="prompt">>>></span> WHATSAPP_CONNECT <span class="prompt">>>></span>
+                </a>
+                 <a href="https://instagram.com/itz_sameer_an1" target="_blank" class="contact-btn" style="--text-color: #ff0050; --bg-color: #0d1117;">
+                    <span class="prompt">>>></span> INSTAGRAM_DM <span class="prompt">>>></span>
+                </a>
+            </div>
+            <p class="contact-info">
+                INSTAGRAM: <span class="variable">@itz_sameer_an1</span>
+                </p>
+        </section>
+
+        <footer>
+            <p>// END_OF_FILE. ACCESS_TIME: <script>document.write(new Date().toLocaleTimeString());</script></p>
+        </footer>
+    </div>
+    
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        
+        // 1. Get current theme from localStorage or default to 'dark'
+        const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : 'dark';
+
+        // 2. Apply theme on initial load
+        if (currentTheme === 'light') {
+            body.classList.add('light-mode');
+            themeToggle.innerHTML = '🌙'; // Moon icon for light mode
+        } else {
+            themeToggle.innerHTML = '☀️'; // Sun icon for dark mode
+        }
+
+        // 3. Toggle Functionality
+        themeToggle.addEventListener('click', () => {
+            if (body.classList.contains('light-mode')) {
+                // Switch to Dark Mode
+                body.classList.remove('light-mode');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '☀️';
+            } else {
+                // Switch to Light Mode
+                body.classList.add('light-mode');
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '🌙';
+            }
+        });
+    </script>
+</body>
+</html>
